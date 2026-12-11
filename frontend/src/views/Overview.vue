@@ -6,8 +6,14 @@
         <p class="page-desc">汇总各业务模块的关键指标，先看总量再看异常。</p>
       </div>
       <div class="page-actions">
-        <button class="btn" type="button" @click="refresh">重新统计</button>
-        <button class="btn primary" type="button" @click="downloadJson">导出JSON</button>
+        <button class="btn share-entry-btn" type="button" data-testid="open-share-center" @click="shareCenterOpen = true">
+          <svg class="share-entry-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path fill="currentColor" d="M10.6 13.4a1 1 0 0 0 1.4 0l3.5-3.5a1 1 0 1 0-1.4-1.4l-3.5 3.5a1 1 0 0 0 0 1.4Zm-3.9 3.9 2.1-2.1a1 1 0 0 1 1.4 1.4l-2.1 2.1a3.5 3.5 0 0 1-5-5l3-3a3.5 3.5 0 0 1 4.9 0l.7.7a1 1 0 1 1-1.4 1.4l-.7-.7a1.5 1.5 0 0 0-2.1 0l-3 3a1.5 1.5 0 0 0 2.1 2.1Zm12.9-11.2a3.5 3.5 0 0 1 0 5l-3 3a3.5 3.5 0 0 1-4.9 0l-.7-.7a1 1 0 1 1 1.4-1.4l.7.7a1.5 1.5 0 0 0 2.1 0l3-3a1.5 1.5 0 0 0 0-2.1 1.5 1.5 0 0 0-2.1 0l-2.1 2.1a1 1 0 1 1-1.4-1.4l2.1-2.1a3.5 3.5 0 0 1 4.9 0Z"/>
+          </svg>
+          公开分享性能报告
+        </button>
+        <button class="btn primary" type="button" @click="refresh">重新统计</button>
+        <button class="btn" type="button" @click="downloadJson">导出JSON</button>
         <button class="btn" type="button" @click="downloadCsv">导出CSV</button>
       </div>
     </header>
@@ -59,6 +65,13 @@
     <footer class="page-foot">
       <span>数据保存在本机浏览器里，换浏览器或清缓存会回到示例数据</span>
     </footer>
+
+    <div v-if="shareCenterOpen" class="modal-backdrop share-modal-backdrop" data-testid="share-center-modal" @click.self="shareCenterOpen = false">
+      <div class="modal share-modal" role="dialog" aria-modal="true" aria-label="公开分享性能报告">
+        <button class="modal-close" type="button" aria-label="关闭分享中心" data-testid="close-share-center" @click="shareCenterOpen = false">×</button>
+        <ShareCenter />
+      </div>
+    </div>
   </section>
 </template>
 
@@ -73,6 +86,9 @@ import {
   downloadCrossModuleCsv,
 } from '@/api/local-service'
 import type { OverviewResult } from '@/data/types'
+import ShareCenter from '@/views/ShareCenter.vue'
+
+const shareCenterOpen = ref(false)
 
 const cards = ref<OverviewResult['cards']>([])
 const moduleRows = ref<OverviewResult['modules']>([])

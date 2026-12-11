@@ -1,5 +1,6 @@
 <template>
-  <div class="app-shell">
+  <RouterView v-if="isPublicRoute" />
+  <div v-else class="app-shell">
     <aside class="app-side">
       <h1 class="app-title">加载时序图</h1>
       <nav class="nav-list">
@@ -25,7 +26,11 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { downloadAllJson, downloadCrossModuleCsv, batchResetAll, generateCrossModuleReport } from '@/api/local-service'
+
+const route = useRoute()
+const isPublicRoute = computed(() => route.meta.public === true)
 
 const reportSummary = ref('')
 
